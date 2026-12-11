@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F2EDE1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="BRO CODE 兄弟默契局：两台手机、一个房间、12 道送命题。实时双人答题，看看你俩是不是一个脑子。">
+<title>BRO CODE · 兄弟默契局</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFD82E'/%3E%3Ccircle cx='25' cy='32' r='17' fill='%23111111'/%3E%3Ccircle cx='39' cy='32' r='17' fill='%232F4BFF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-screen="home" data-role="a">
+<a class="skip-link" href="#app">跳到主要内容</a>
+
+<div class="ambient" aria-hidden="true">
+  <span class="ambient-grid"></span>
+  <span class="ambient-dots"></span>
+  <span class="ambient-block block-a"></span>
+  <span class="ambient-block block-b"></span>
+  <span class="ambient-block block-c"></span>
+</div>
+
+<header class="site-head">
+  <button class="brand" id="brandBtn" type="button" aria-label="BRO CODE 兄弟默契局，回到顶部">
+    <span class="brand-mark" aria-hidden="true"><i class="mark-a"></i><i class="mark-b"></i><b>B</b></span>
+    <span class="brand-copy"><strong>BRO CODE</strong><small>兄弟默契局</small></span>
+  </button>
+  <div class="head-right">
+    <span class="conn-badge" id="connBadge" data-state="connecting" role="status" aria-live="polite">
+      <i aria-hidden="true"></i><span id="connText">连接中</span>
+    </span>
+    <button class="head-exit" id="exitBtn" type="button" hidden>离开房间</button>
+  </div>
+</header>
+
+<div class="net-banner" id="netBanner" role="status" aria-live="polite">
+  <span class="net-spinner" aria-hidden="true"></span>网络断开了，正在重新连接…
+</div>
+
+<main id="app">
+
+  <!-- ============================== HOME ============================== -->
+  <section class="screen is-active" id="screen-home">
+    <div class="home-shell">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-chip">双人联机版</span><span class="eyebrow-line"></span>FRIENDSHIP CHECK / NO.001</p>
+          <h1 class="hero-title">
+            <span class="h-line">你俩，</span>
+            <span class="h-line"><mark>一个脑子</mark>？</span>
+          </h1>
+          <p class="hero-lead">12 道送命题，两台手机实时开考。<br>看看你们是过命交情，还是塑料兄弟。</p>
+          <div class="hero-meta" aria-label="游戏信息">
+            <span>12 道题</span><span>约 3 分钟</span><span>各答各的</span>
+          </div>
+
+          <div class="enter-card">
+            <div class="enter-tape" aria-hidden="true">入场登记</div>
+            <div class="enter-head"><span class="mono">BRO CODE / ENTRY</span><span class="mono" id="enterNo">NO. 001</span></div>
+
+            <label class="field-label" for="nameInput">你的代号</label>
+            <div class="name-field">
+              <span class="name-prefix" aria-hidden="true">@</span>
+              <input id="nameInput" name="name" type="text" maxlength="10" placeholder="例如：阿伟" autocomplete="nickname" autocapitalize="off" spellcheck="false">
+              <span class="name-count" id="nameCount">0/10</span>
+            </div>
+
+            <div id="createPane">
+              <button class="btn btn-primary btn-xl" id="createBtn" type="button" disabled>
+                <span>开个房间，喊兄弟</span><b aria-hidden="true">→</b>
+              </button>
+              <div class="or-line"><span>或者加入兄弟的局</span></div>
+              <div class="join-row">
+                <input id="codeInput" type="text" inputmode="numeric" maxlength="4" placeholder="4 位房间码" aria-label="4 位房间码" autocomplete="one-time-code">
+                <button class="btn btn-dark" id="joinBtn" type="button" disabled>加入</button>
+              </div>
+            </div>
+
+            <div id="invitePane" hidden>
+              <div class="invite-ticket">
+                <span class="invite-kicker">你收到一张挑战书</span>
+                <strong id="inviteCode">0000</strong>
+                <span class="invite-sub">房间已开好，就等你入场</span>
+              </div>
+              <button class="btn btn-primary btn-xl" id="joinInviteBtn" type="button" disabled>
+                <span>加入这局</span><b aria-hidden="true">→</b>
+              </button>
+              <button class="text-link" id="createInsteadBtn" type="button">不等了，我自己开一局</button>
+            </div>
+
+            <p class="enter-note"><span aria-hidden="true">▣</span> 不用注册 · 不下载 · 答案由服务器统一结算</p>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="scanner-card">
+            <div class="scanner-bar">
+              <span class="scanner-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>BRO-CODE SCANNER 3000</span>
+              <span class="scanner-live"><i></i>LIVE</span>
+            </div>
+            <div class="scanner-body">
+              <div class="scanner-sub"><span>DUAL BRAIN SYNC</span><span>REV. 03</span></div>
+              <div class="radar">
+                <span class="radar-ring ring-1" aria-hidden="true"></span>
+                <span class="radar-ring ring-2" aria-hidden="true"></span>
+                <span class="radar-ring ring-3" aria-hidden="true"></span>
+                <span class="radar-cross cross-x" aria-hidden="true"></span>
+                <span class="radar-cross cross-y" aria-hidden="true"></span>
+                <span class="radar-sweep" aria-hidden="true"></span>
+                <div class="subject subject-a">
+                  <div class="face face-a" aria-hidden="true"><span class="cap"></span><span class="eye eye-l"></span><span class="eye eye-r"></span><span class="mouth"></span></div>
+                  <span class="subject-tag">SUBJECT A</span>
+                </div>
+                <div class="subject subject-b">
+                  <div class="face face-b" aria-hidden="true"><span class="beanie"></span><span class="glasses"></span><span class="mouth"></span></div>
+                  <span class="subject-tag">SUBJECT B</span>
+                </div>
+                <span class="bolt" aria-hidden="true">⚡</span>
+                <span class="radar-readout">??<small>%</small></span>
+              </div>
+              <div class="readout">
+                <div><span>SIGNAL</span><b id="scanSignal">----</b></div>
+                <div><span>STATUS</span><b id="scanStatus">WAITING</b></div>
+                <div><span>SYNC</span><b>--%</b></div>
+              </div>
+              <div class="scanner-foot"><span>100% 无科学依据</span><span>但真的很准</span></div>
+            </div>
+            <span class="sticker sticker-red" aria-hidden="true">友情<br>年检</span>
+            <span class="sticker sticker-black" aria-hidden="true">禁止塑料</span>
+          </div>
+          <p class="art-caption"><span aria-hidden="true">↳</span> 把两个大脑拖进同一个群聊</p>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>NO BRO NO LIFE</span><i>★</i><span>塑料退散</span><i>★</i><span>一个眼神就懂</span><i>★</i><span>下辈子还做兄弟</span><i>★</i><span>NO BRO NO LIFE</span><i>★</i><span>塑料退散</span><i>★</i><span>一个眼神就懂</span><i>★</i><span>下辈子还做兄弟</span><i>★</i>
+        </div>
+      </div>
+
+      <section class="how" aria-labelledby="howTitle">
+        <div class="how-head">
+          <p class="mono">HOW IT WORKS</p>
+          <h2 id="howTitle">三步，验明正身</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-no">01</span>
+            <div><b>开一局</b><p>报上代号，生成 4 位房间码，把链接甩给兄弟。</p></div>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <div><b>各答各的</b><p>两台手机同时开答。别商量，第一直觉最准。</p></div>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <div><b>同时揭晓</b><p>12 题答完，服务器统一结算，谁也赖不掉。</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <footer class="site-foot">
+        <span>BRO CODE © 2026 · 兄弟默契局</span>
+        <span class="foot-mid">答案没有对错，只有你俩到底有多熟。</span>
+        <span>MADE FOR TWO BROS</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================== LOBBY ============================== -->
+  <section class="screen" id="screen-lobby" hidden>
+    <div class="page-shell lobby-shell">
+      <div class="lobby-head">
+        <p class="eyebrow"><span class="eyebrow-line"></span>ROOM READY / 实时房间</p>
+        <h2 id="lobbyTitle" tabindex="-1">房间开好了，<br>等兄弟进来。</h2>
+        <p id="lobbyLead">把邀请链接甩给他。两个人都到齐，就可以开始。</p>
+      </div>
+
+      <div class="lobby-layout">
+        <div class="room-panel">
+          <div class="panel-top"><span class="mono">房间口令</span><span class="live-pill"><i></i>实时同步</span></div>
+          <div class="code-display" id="roomCode" aria-label="房间码"></div>
+          <p class="code-hint">让兄弟在首页输入这 4 位数，或者直接复制邀请链接。</p>
+          <div class="link-row">
+            <input id="shareLink" type="text" readonly aria-label="邀请链接">
+            <button class="btn btn-blue" id="copyLinkBtn" type="button">复制邀请</button>
+          </div>
+          <p class="room-tip"><span aria-hidden="true">!</span> 房间保留 30 分钟。刷新页面会自动回到这里。</p>
+        </div>
+
+        <div class="versus">
+          <article class="player-card" id="slotA">
+            <div class="player-card-top"><span class="mono">PLAYER 01</span><span class="player-badge" id="slotABadge">HOST</span></div>
+            <div class="player-avatar" id="slotAAvatar">A</div>
+            <h3 id="slotAName">等待加入</h3>
+            <p class="player-status" id="slotAStatus"><i></i>把链接发给他</p>
+          </article>
+          <div class="vs-badge" aria-hidden="true">VS</div>
+          <article class="player-card" id="slotB">
+            <div class="player-card-top"><span class="mono">PLAYER 02</span><span class="player-badge" id="slotBBadge">WAITING</span></div>
+            <div class="player-avatar" id="slotBAvatar">?</div>
+            <h3 id="slotBName">等待加入</h3>
+            <p class="player-status" id="slotBStatus"><i></i>把链接发给他</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="lobby-cta">
+        <button class="btn btn-primary btn-xl" id="startBtn" type="button" disabled>等兄弟进来…</button>
+        <p id="lobbyNote">点击开始后，你们会同时进入答题。</p>
+      </div>
+
+      <p class="lobby-joke">偷看的人，今晚排位十连跪。</p>
+    </div>
+  </section>
+
+  <!-- ============================== QUIZ ============================== -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="page-shell quiz-shell">
+      <div class="quiz-top">
+        <div class="quiz-room mono">ROOM <b id="quizRoom">0000</b></div>
+        <div class="partner-pill" id="partnerPill">
+          <span class="mini-avatar" id="partnerMiniAvatar">B</span>
+          <span class="partner-copy"><b id="partnerName">兄弟</b><small id="partnerProgress">已答 0 / 12</small></span>
+          <span class="partner-dot" id="partnerDot" aria-hidden="true"></span>
+          <span class="partner-track" aria-hidden="true"><i id="partnerBar"></i></span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressBar"></div>
+        <div class="progress-dots" id="miniDots"></div>
+      </div>
+
+      <div class="quiz-grid">
+        <aside class="quiz-side">
+          <div class="player-chip">
+            <span class="player-chip-avatar" id="playerAvatar">A</span>
+            <span><small>正在作答</small><b id="playerName">阿伟</b></span>
+          </div>
+          <div class="q-index"><span class="mono">QUESTION</span><strong id="qCounter">01</strong><em>/ 12</em></div>
+          <p class="side-note">别想太久，<br>第一反应最真实。</p>
+          <div class="side-stamp" aria-hidden="true">NO<br>PEEK</div>
+        </aside>
+
+        <article class="question-card" id="quizCard">
+          <div class="q-card-top">
+            <span class="cat-chip" id="qCat">脑回路</span>
+            <span class="q-tag" id="qTag">深夜响应</span>
+          </div>
+          <h2 id="qText" tabindex="-1">题目加载中…</h2>
+          <div class="options" id="options"></div>
+          <div class="q-card-foot"><span>选一个，自动下一题</span><span class="kbd-hint">键盘 1 — 4</span></div>
+        </article>
+      </div>
+
+      <div class="quiz-bottom"><span>答案会直接进入服务器，不会提前给对面看。</span><span>第 <b id="quizCounterInline">1</b> / 12 题</span></div>
+    </div>
+  </section>
+
+  <!-- ============================== WAITING ============================== -->
+  <section class="screen" id="screen-waiting" hidden>
+    <div class="page-shell wait-shell">
+      <div class="wait-card">
+        <span class="wait-stamp" aria-hidden="true">LOCKED</span>
+        <div class="wait-icon" aria-hidden="true"><span>✓</span></div>
+        <p class="mono">YOUR PART IS DONE</p>
+        <h2 id="waitingTitle" tabindex="-1">你答完了。</h2>
+        <p id="waitingLead">等兄弟也答完，结果会自动揭晓。</p>
+
+        <div class="wait-meter">
+          <div class="wait-meter-top"><span>兄弟的进度</span><b id="waitProgressText">0 / 12</b></div>
+          <div class="meter"><i id="waitBar"></i></div>
+        </div>
+
+        <div class="wait-lock" id="waitLock">🔒 等兄弟答完，一起揭晓</div>
+        <p class="wait-joke" id="waitJoke">先别催，他可能正在第 7 题上怀疑人生。</p>
+      </div>
+
+      <aside class="wait-side" aria-hidden="true">
+        <div class="signal-orb"><span></span><span></span><span></span><b>SYNC</b></div>
+        <p class="mono">WAITING FOR THE OTHER HALF</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================== RESULT ============================== -->
+  <section class="screen" id="screen-result" hidden>
+    <div class="page-shell result-shell">
+      <div class="report-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>FRIENDSHIP REPORT / 鉴定完毕</p>
+          <h2>兄弟默契<br>鉴定报告</h2>
+        </div>
+        <div class="report-meta">
+          <span>SUBJECTS <b id="resultNames">阿伟 × 小帅</b></span>
+          <span>ROOM <b id="resultCode">0000</b></span>
+          <span id="resultDate">2026.12.11</span>
+        </div>
+      </div>
+
+      <div class="result-hero">
+        <div class="score-block">
+          <div class="score-ring" id="scoreRing" style="--p:0" role="img" aria-label="默契指数">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-track" cx="100" cy="100" r="88" pathLength="100"></circle>
+              <circle class="ring-fill" cx="100" cy="100" r="88" pathLength="100"></circle>
+            </svg>
+            <div class="score-center"><div class="score-value"><span id="scoreNum">0</span><small>%</small></div><em>默契指数</em></div>
+            <span class="ring-note ring-note-a">BRO</span>
+            <span class="ring-note ring-note-b">CODE</span>
+          </div>
+          <div class="match-count"><b id="matchCount">0</b> / 12 题同频</div>
+        </div>
+
+        <div class="verdict">
+          <span class="level-chip" id="levelChip">LEVEL 03</span>
+          <h3 id="levelTitle" tabindex="-1">穿一条裤子</h3>
+          <p id="levelDesc"></p>
+          <div class="match-dots" id="matchDots" aria-label="每道题是否同频"></div>
+          <div class="verdict-foot"><span aria-hidden="true">✦</span><span id="verdictLine">不用说话，也知道对方要放什么屁。</span></div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <section class="panel dim-panel">
+          <div class="panel-head"><span>01</span><h3>默契成分</h3><small>SYNC BREAKDOWN</small></div>
+          <div class="dims" id="dims"></div>
+        </section>
+        <section class="panel badge-panel">
+          <div class="panel-head"><span>02</span><h3>兄弟认证</h3><small>BADGES</small></div>
+          <div class="badge-wall" id="badges"></div>
+          <p class="panel-note" id="badgeNote"></p>
+        </section>
+      </div>
+
+      <div class="highlight-grid">
+        <article class="highlight best">
+          <div class="highlight-label"><span aria-hidden="true">✓</span>最默契的一题</div>
+          <h3 id="bestQ"></h3>
+          <div class="highlight-answer" id="bestAnswer"></div>
+          <p id="bestTip"></p>
+        </article>
+        <article class="highlight diff">
+          <div class="highlight-label"><span aria-hidden="true">◇</span>最值得聊的一题</div>
+          <h3 id="talkQ"></h3>
+          <div class="highlight-answer" id="talkAnswer"></div>
+          <p id="talkTip"></p>
+        </article>
+      </div>
+
+      <section class="review-panel">
+        <button class="review-toggle" id="reviewToggle" type="button" aria-expanded="false" aria-controls="reviewList">
+          <span class="rev-icon" aria-hidden="true">≡</span>
+          <span class="rev-copy"><b>全部 12 题答案对照</b><small>看看你们在哪一题分道扬镳</small></span>
+          <span class="rev-arrow" id="reviewArrow" aria-hidden="true">↓</span>
+        </button>
+        <div class="review-list" id="reviewList" hidden></div>
+      </section>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="saveBtn" type="button">保存战报图 <span aria-hidden="true">↓</span></button>
+        <button class="btn btn-paper" id="copyBtn" type="button">复制战报</button>
+        <button class="btn btn-dark" id="rematchBtn" type="button">再来一局 ↻</button>
+      </div>
+      <p class="result-footnote">本报告由 BRO CODE 兄弟默契局认证 · 不含任何科学依据，但建议当真。</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="leave-dialog" id="leaveDialog">
+  <div class="dialog-mark" aria-hidden="true">!</div>
+  <h2>现在就走？</h2>
+  <p>这局还没结束，离开会让房间直接关门，兄弟会被踢出去。</p>
+  <div class="dialog-actions">
+    <button class="btn btn-paper" id="stayBtn" type="button">再想想</button>
+    <button class="btn btn-red" id="leaveConfirmBtn" type="button">狠心离开</button>
+  </div>
+</dialog>
+
+<canvas id="shareCanvas" width="1080" height="1440" hidden></canvas>
+<p class="sr-only" id="liveStatus" aria-live="polite"></p>
+<noscript><p class="noscript">这局需要 JavaScript 才能开打，请换个现代浏览器。</p></noscript>
+
+<script src="/app.js"></script>
+</body>
+</html>
